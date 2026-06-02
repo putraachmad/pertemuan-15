@@ -18,11 +18,17 @@ class Article extends Model
         'excerpt',
         'body',
         'published_at',
+        'image',
     ];
 
     protected $casts = [
         'published_at' => 'datetime',
     ];
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
 
     public function category()
     {
@@ -32,5 +38,10 @@ class Article extends Model
     public function author()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class, 'article_tag');
     }
 }

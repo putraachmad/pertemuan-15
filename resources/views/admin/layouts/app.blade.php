@@ -89,6 +89,14 @@
                 </a>
             </li>
 
+            <!-- Nav Item: Tag -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.tags.index') }}">
+                    <i class="fas fa-fw fa-tags"></i>
+                    <span>Tag</span>
+                </a>
+            </li>
+
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
 

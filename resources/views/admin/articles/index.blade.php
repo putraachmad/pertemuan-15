@@ -17,6 +17,7 @@
                             <th>#</th>
                             <th>Judul</th>
                             <th>Kategori</th>
+                            <th>Tag</th>
                             <th>Penulis</th>
                             <th>Tanggal Publikasi</th>
                             <th>Aksi</th>
@@ -28,6 +29,11 @@
                                 <td>{{ $loop->iteration + ($articles->currentPage() - 1) * $articles->perPage() }}</td>
                                 <td>{{ $article->title }}</td>
                                 <td>{{ $article->category->name ?? '-' }}</td>
+                                <td>
+                                    @foreach($article->tags as $tag)
+                                        <span class="badge badge-secondary">{{ $tag->name }}</span>
+                                    @endforeach
+                                </td>
                                 <td>{{ $article->author->name ?? '-' }}</td>
                                 <td>{{ $article->published_at ? $article->published_at->format('d M Y') : 'Draft' }}</td>
                                 <td>
@@ -41,7 +47,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center">Belum ada berita.</td>
+                                <td colspan="7" class="text-center">Belum ada berita.</td>
                             </tr>
                         @endforelse
                     </tbody>
